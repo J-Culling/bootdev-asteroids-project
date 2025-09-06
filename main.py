@@ -17,13 +17,17 @@ def main():
             if event.type == pygame.QUIT:
                 pygame.quit()
                 return
-    
+
+        dt = clock.tick(60) / 1000 # Amount of seconds between each loop.
+        player.update(dt)
+
+        # Draw/Render the screen
         screen.fill((0, 0, 0))
         player.draw(screen)
         pygame.display.flip()
-
+        
         #limit the framerate to 60 FPS
-        dt = clock.tick(60) / 1000 # Amount of seconds between each loop.
+        
 
         """ Later, experiment with tick_busy_loop() in place
     of .tick(). Info on this can be found here: 
