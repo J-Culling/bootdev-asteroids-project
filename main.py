@@ -3,6 +3,7 @@ from constants import *
 from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
+import sys
 
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 
@@ -31,8 +32,10 @@ def main():
 
         dt = clock.tick(60) / 1000 # Amount of seconds between each loop.
         updatable.update(dt)
-        #for sprite in drawable:
-        #    sprite.draw(screen)
+        for asteroid in asteroids:
+            if Asteroid.check_collisions(asteroid, player) <= asteroid.radius + player.radius:
+                print("Game over!")
+                sys.exit()
 
         # Draw/Render the screen
         screen.fill((0, 0, 0))
