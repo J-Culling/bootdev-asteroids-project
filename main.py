@@ -4,6 +4,7 @@ from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
 import sys
+from shot import Shot
 
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 
@@ -16,12 +17,13 @@ def main():
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
     asteroids = pygame.sprite.Group()
+    shots = pygame.sprite.Group()
     
     Player.containers = (updatable, drawable)
     player = Player(x = SCREEN_WIDTH / 2, y = SCREEN_HEIGHT / 2)
     Asteroid.containers = (updatable, drawable, asteroids)
     AsteroidField.containers = (updatable)
-    asteroid_field = AsteroidField()
+    asteroid_field = AsteroidField(asteroids)
     
     
     while True:
@@ -33,7 +35,7 @@ def main():
         dt = clock.tick(60) / 1000 # Amount of seconds between each loop.
         updatable.update(dt)
         for asteroid in asteroids:
-            if Asteroid.check_collisions(asteroid, player) <= asteroid.radius + player.radius:
+            if player.check_collisions(asteroid):
                 print("Game over!")
                 sys.exit()
 
