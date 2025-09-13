@@ -39,6 +39,10 @@ def main():
             if player.check_collisions(asteroid):
                 print("Game over!")
                 sys.exit()
+            for shot in shots:
+                if shot.check_collisions(asteroid):
+                    shot.kill()
+                    asteroid.split()
 
         # Draw/Render the screen
         screen.fill((0, 0, 0))
